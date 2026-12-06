@@ -1,0 +1,153 @@
+/* The Clockmaker's Night Bell — page chrome: stage, dialogue, inventory strip. */
+:root {
+  --ink: #f4e9d4;
+  --ink-dim: #cbb98d;
+  --panel: rgba(16, 14, 26, 0.92);
+  --panel-edge: #d9a441;
+  --accent: #ffb84d;
+}
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #0b0a14;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage {
+  position: relative;
+  width: min(1100px, 100vw);
+  margin: 0 auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid #2a2138;
+  border-radius: 10px;
+  background: #17142b;
+  cursor: crosshair;
+}
+#scene.hot { cursor: pointer; }
+#cursor-label {
+  position: absolute;
+  pointer-events: none;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  z-index: 5;
+}
+#title-card, #win-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(8, 7, 18, 0.72);
+  border-radius: 10px;
+  z-index: 8;
+  padding: 20px;
+}
+#title-card h1, #win-card h2 {
+  margin: 0 0 8px;
+  font-size: clamp(26px, 4.5vw, 44px);
+  font-weight: 600;
+  color: #ffd98a;
+  text-shadow: 0 2px 14px rgba(255, 160, 40, 0.35);
+}
+#title-card .tagline { font-style: italic; margin: 0 0 14px; max-width: 520px; }
+#title-card .how { font-size: 14px; line-height: 1.6; color: #d8c9a8; margin: 0 0 18px; }
+button {
+  font-family: inherit;
+  font-size: 17px;
+  padding: 10px 26px;
+  border-radius: 8px;
+  border: 2px solid var(--panel-edge);
+  background: #2b1f3d;
+  color: #ffe3ae;
+  cursor: pointer;
+}
+button:hover { background: #3a2a52; }
+#dialogue {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 74px;
+  background: var(--panel);
+  border: 2px solid var(--panel-edge);
+  border-radius: 10px;
+  padding: 10px 16px 8px;
+  z-index: 6;
+  cursor: pointer;
+}
+#dialogue-speaker {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+#dialogue-text { font-size: 18px; line-height: 1.45; min-height: 26px; }
+#dialogue-next { text-align: right; font-size: 12px; color: #a9956e; }
+#inventory-strip {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 8px;
+  height: 58px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0 12px;
+  background: rgba(12, 10, 22, 0.88);
+  border: 2px solid #4a3a63;
+  border-radius: 10px;
+  z-index: 6;
+}
+#inventory-strip .slot-label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a9956e;
+  margin-right: 2px;
+}
+.inv-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border: 2px solid #6b558f;
+  border-radius: 8px;
+  background: #211836;
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+  user-select: none;
+}
+.inv-item.selected { border-color: var(--accent); background: #3a2a14; }
+.inv-item .glyph {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 5px 6px;
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  background: #4a3410;
+  color: #ffe3ae;
+}
+#status {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
